@@ -1,4 +1,7 @@
 
+const dns = require("node:dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
@@ -30,6 +33,16 @@ const connectDB = async () => {
 
   await mongoose.connect(process.env.MONGO_URI);
 };
+
+app.get("/health", async (_req, res) => {
+  try {
+    await connectDB();
+    res.json({ status: "ok", database: "connected" });
+  } catch (error) {
+    console.error("Health check failed:", error.message);
+    res.status(503).json({ status: "unhealthy", database: "disconnected" });
+  }
+});
 
 app.use(async (req, res, next) => {
   try {

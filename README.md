@@ -40,12 +40,16 @@ PORT=5000
 ```
 
 Use your Atlas connection string for `MONGO_URI` if you are connecting to MongoDB Atlas. `PORT` is optional; the server defaults to port `5000`.
+The backend uses Google Public DNS for Node.js DNS lookups; this does not change DNS settings for other Windows apps.
 
 Start the API:
 
 ```sh
 npm start
 ```
+
+Check backend and database health at `http://localhost:5000/health`. It returns
+HTTP 200 when MongoDB is connected and HTTP 503 when the database is unavailable.
 
 ### 2. Start the frontend
 
