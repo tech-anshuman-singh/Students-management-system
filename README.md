@@ -65,7 +65,9 @@ Open the local URL printed by Vite, usually [http://localhost:5173](http://local
 
 ## Deploy
 
-The frontend can be deployed to Vercel from the repository root. Set
+The frontend can be deployed to Vercel from the repository root (the directory
+containing `vercel.json`), not from `backend`. Vercel installs the frontend
+dependencies and builds `frontend/dist` using the repository configuration. Set
 `VITE_API_URL` in the Vercel project settings to the origin of your separately
 deployed backend, for example:
 
