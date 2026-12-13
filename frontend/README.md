@@ -26,7 +26,7 @@ Open the URL printed by Vite, usually [http://localhost:5173](http://localhost:5
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run Oxlint |
 
-The frontend sends requests to `http://localhost:5000/students` by default. To use a different backend, set `VITE_API_URL` to the API origin (without `/students`) in a `.env` file in this directory, for example:
+During local development, Vite proxies `/api` requests to the backend at `http://localhost:5000`. To use a different API origin, set `VITE_API_URL` in `frontend/.env.local` (without `/students`), for example:
 
 ```env
 VITE_API_URL=https://your-api.example.com
