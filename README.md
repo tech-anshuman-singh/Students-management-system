@@ -57,7 +57,19 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite, usually [http://localhost:5173](http://localhost:5173). The frontend expects the API at `http://localhost:5000`.
+Open the local URL printed by Vite, usually [http://localhost:5173](http://localhost:5173). For local development, set `VITE_API_URL=http://localhost:5000` in `frontend/.env.local`; otherwise the frontend uses same-origin `/api` routes.
+
+## Deploy to Vercel
+
+Import this repository into Vercel and use the repository root as the project directory.
+
+Add this environment variable in the Vercel project settings:
+
+```env
+MONGO_URI=mongodb+srv://<username>:<password>@<cluster>/<database>
+```
+
+The `MONGO_URI` value must be a reachable MongoDB Atlas connection string. In Atlas, allow access from `0.0.0.0/0` or add Vercel's outbound IP ranges if your Atlas network configuration requires IP allowlisting.
 
 ## API
 

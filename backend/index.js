@@ -19,14 +19,36 @@ const Student = mongoose.model(
   })
 );
 
-// Get all students
-app.get("/students", async (req, res) => {
+const connectDB = async () => {
+  if (mongoose.connection.readyState === 1) {
+    return;
+  }
+
+  if (!process.env.MONGO_URI) {
+    throw new Error("MONGO_URI is not configured");
+  }
+
+  await mongoose.connect(process.env.MONGO_URI);
+};
+
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error("MongoDB connection error:", error.message);
+    res.status(500).json({ message: "Database connection failed" });
+  }
+});
+
+const studentRoutes = express.Router();
+
+studentRoutes.get("/", async (req, res) => {
   const students = await Student.find();
   res.json(students);
 });
 
-// Add a student
-app.post("/students", async (req, res) => {
+studentRoutes.post("/", async (req, res) => {
   try {
     const student = await Student.create(req.body);
     res.status(201).json(student);
@@ -35,8 +57,7 @@ app.post("/students", async (req, res) => {
   }
 });
 
-// Delete a student
-app.delete("/students/:id", async (req, res) => {
+studentRoutes.delete("/:id", async (req, res) => {
   try {
     const student = await Student.findByIdAndDelete(req.params.id);
 
@@ -50,15 +71,17 @@ app.delete("/students/:id", async (req, res) => {
   }
 });
 
-// Connect MongoDB and start server
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log("MongoDB connected successfully");
+app.use("/students", studentRoutes);
+app.use("/api/students", studentRoutes);
 
-    app.listen(process.env.PORT || 5000, () => {
-      console.log("Server running on port 5000");
-    });
-  })
-  .catch((error) => {
-    console.log("MongoDB connection error:", error.message);
+app.get("/api", (req, res) => {
+  res.json({ status: "ok" });
+});
+
+if (require.main === module) {
+  app.listen(process.env.PORT || 5000, () => {
+    console.log(`Server running on port ${process.env.PORT || 5000}`);
   });
+}
+
+module.exports = app;
